@@ -1,0 +1,96 @@
+! Naver. Verified 2026-10-25.
+
+! == Desktop home (www.naver.com) ==
+www.naver.com###ke_kbd_btn
+www.naver.com###search-ai-tab-button
+www.naver.com###ad_premium_area
+www.naver.com##.nbanner_area
+www.naver.com###footer
+! The recommended feed with all its tabs.
+www.naver.com###feed
+www.naver.com###widgetboard
+www.naver.com##[role="region"][aria-label="증시"]
+www.naver.com##[class*="SettingView-module__layer_setting"]
+www.naver.com##[class*="RightWidget-module__link_download"]
+www.naver.com##[class*="ContentHeaderView-module__tag_live"]
+
+! == Mobile home (m.naver.com) ==
+! The search bar itself stays; only the doodle behind it goes.
+m.naver.com##.sch_lens
+m.naver.com###MM_AI_TAB
+m.naver.com###MM_logo .sch_logo_bg
+m.naver.com###MM_HOME_NUDGE_BANNER
+m.naver.com##.comp_correction_banner
+m.naver.com##.main_footer
+
+! == Side menu (m.naver.com/aside, also the iframe behind the desktop hamburger menu) ==
+m.naver.com##.section_notice
+m.naver.com##.ss_service_card.type_recommend
+m.naver.com##.ss_service_partner
+m.naver.com##.sa_empty_ad
+m.naver.com##.ico_new
+
+! == Search results (desktop and mobile) ==
+! Result blocks carry a stable data-meta-ssuid naming their kind: clip, qra (people also
+! search), influencer; ugB_pkR is the brand content block. Web, blog and news results stay.
+search.naver.com,m.search.naver.com##[data-meta-ssuid="clip"]
+search.naver.com,m.search.naver.com##[data-meta-ssuid="qra"]
+search.naver.com,m.search.naver.com##[data-meta-ssuid="influencer"]
+search.naver.com,m.search.naver.com##[data-meta-area="ugB_pkR"]
+! AI tab (desktop tab.ait.all, mobile tab.m_ait.all) and ad links.
+search.naver.com,m.search.naver.com##a.tab[href*="ait.all"]
+search.naver.com,m.search.naver.com##.api_ad_link
+! PowerLink section (titled "관련 광고"). Seen on desktop with a commercial query
+! (보험 비교); not checked on mobile.
+search.naver.com,m.search.naver.com##.ad_section
+search.naver.com##._kgs_webtoon
+search.naver.com##.gnb_ico_num
+search.naver.com###sub_pack
+search.naver.com###ke_kbd_btn
+m.search.naver.com##.btn_voice
+
+! == Article pages (n.news.naver.com) ==
+! Only the article and its comments stay.
+n.news.naver.com##header.as_gnb
+n.news.naver.com##.media_end_head_channel
+n.news.naver.com##.ofhd_float_subscribe
+n.news.naver.com##.related_issue
+n.news.naver.com##.ends_btn_head
+n.news.naver.com##.ends_btn
+n.news.naver.com##.feed_wrapper
+n.news.naver.com##.outside_area
+n.news.naver.com##aside.main_aside
+n.news.naver.com##.u_ft
+
+! == Shopping home (shopping.naver.com) ==
+! Feed module ids look like 9-TAG_FOR_YOU_ADVERTISE; match the kind after the number,
+! which stays put when the order changes. Personalized picks stay.
+shopping.naver.com##[class*="homePageResponsive_banner"]
+shopping.naver.com##[class*="homePageResponsive_quick_link"]
+shopping.naver.com##[class*="contentModuleWrapper_content_module_wrapper"][id*="ADVERTISE"]
+shopping.naver.com##[class*="contentModuleWrapper_content_module_wrapper"][id$="-TODAY_EVENT"]
+shopping.naver.com##[class*="contentModuleWrapper_content_module_wrapper"][id$="-SUPER_POINT"]
+shopping.naver.com##[class*="contentModuleWrapper_content_module_wrapper"][id*="TREND_SHOP"]
+shopping.naver.com##[class*="_footer_footer_"]
+shopping.naver.com##.gnb_ico_num
+
+! == CSS injection (needs AdGuard Extra) ==
+! Desktop home: with the stock panel and widget board gone the right column ends 10px
+! above the news section. Make it as tall as the news card (426px) and push the weather
+! panel to its bottom so the bottoms line up.
+www.naver.com#$#[class*="Layout-module__right_top"] { display: flex !important; flex-direction: column !important; min-height: 426px !important; }
+www.naver.com#$#[role="region"][aria-label="날씨"] { margin-top: auto !important; }
+! Desktop home: center the search box down to the news section vertically. The block is
+! 652px tall and shifts down by half the spare viewport height, never negative. The
+! shortcut icons sit 20px lower (68px to 88px), which the 652px includes.
+www.naver.com#$#:root { --vc: max(0px, calc((100vh - 652px) / 2 - 52px)); }
+www.naver.com#$##topSearchWrap { padding-top: calc(52px + var(--vc)) !important; }
+www.naver.com#$##search_area { top: calc(52px + var(--vc)) !important; }
+www.naver.com#$##special-logo { top: var(--vc) !important; }
+www.naver.com#$##shortcutArea { margin-top: 88px !important; }
+! The seasonal logo has its caption (the artist link) baked into the left 150px of the
+! image, so it cannot be hidden by selector. Clip the image instead.
+www.naver.com#$##special-logo .event_bg_wrap { clip-path: inset(0 0 0 150px) !important; }
+! Article pages: with the side columns gone the article would sit at the left. Shrink
+! its wrapper to the article width, which centers it.
+n.news.naver.com#$#.ct_scroll_wrapper { width: 750px !important; }

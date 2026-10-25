@@ -1,0 +1,8 @@
+{
+  "name": "filters",
+  "private": true,
+  "description": "Personal AdGuard filter that hides distractions in Safari",
+  "devDependencies": {
+    "@adguard/aglint": "3.0.3"
+  }
+}

@@ -1,0 +1,14 @@
+#!/bin/sh
+# Builds distractions.txt (the one file AdGuard subscribes to) from src/header.txt
+# and sites/*.txt. Pass a path to write somewhere else, as scripts/check does.
+set -eu
+cd "$(dirname "$0")/.."
+
+out=${1:-distractions.txt}
+{
+  cat src/header.txt
+  for site in sites/*.txt; do
+    printf '\n'
+    cat "$site"
+  done
+} >"$out"

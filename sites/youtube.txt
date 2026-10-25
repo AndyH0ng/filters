@@ -1,0 +1,34 @@
+! YouTube. Verified 2026-10-25, signed in.
+
+! == Tooltips ==
+! The seek bar preview (.ytp-preview) is kept on purpose.
+youtube.com##tp-yt-paper-tooltip
+youtube.com##yt-tooltip
+youtube.com##.ytp-tooltip:not(.ytp-preview)
+
+! == Sidebar ==
+! Home and Shorts are the first section; the collapsed sidebar's first entry is Home.
+youtube.com##ytd-guide-renderer #sections > ytd-guide-section-renderer:first-child
+youtube.com##ytd-mini-guide-renderer #items > ytd-mini-guide-entry-renderer:first-child
+youtube.com##a#endpoint[title="Shorts"]
+youtube.com##ytd-mini-guide-entry-renderer[aria-label="Shorts"]
+! Every section after the third (explore, more from YouTube). Counts from the top of
+! the signed-in sidebar; signed out it removes less.
+youtube.com##ytd-guide-renderer #sections > ytd-guide-section-renderer:nth-child(n+4)
+youtube.com##ytd-guide-renderer #footer
+
+! == Feed and header ==
+youtube.com##ytd-rich-shelf-renderer[is-shorts]
+youtube.com##ytd-reel-shelf-renderer
+youtube.com##ytd-feed-filter-chip-bar-renderer
+youtube.com###voice-search-button
+youtube.com##ytd-masthead #end ytd-button-renderer
+youtube.com##ytd-masthead .ytSpecIconBadgeShapeBadge
+! Virtual keyboard icon inside the search box.
+youtube.com##ytd-text-input-assistant
+
+! == CSS injection (needs AdGuard Extra) ==
+! With the chip bar gone the blurred header backdrop is still 112px tall (header plus
+! chips), so the header looks thick. Hiding it lets the feed show through; shrink it to
+! the 56px header height instead.
+youtube.com#$##frosted-glass { height: 56px !important; }

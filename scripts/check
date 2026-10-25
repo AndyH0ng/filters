@@ -1,0 +1,22 @@
+#!/bin/sh
+# Everything that gates a merge. CI runs this script, so local and CI results match.
+set -eu
+cd "$(dirname "$0")/.."
+
+echo "== aglint"
+npx --no-install aglint distractions.txt
+
+echo "== lint"
+python3 -I scripts/lint
+
+echo "== shellcheck"
+shellcheck scripts/build scripts/check
+
+echo "== distractions.txt is up to date"
+tmp=$(mktemp)
+trap 'rm -f "$tmp"' EXIT
+scripts/build "$tmp"
+if ! diff -u distractions.txt "$tmp"; then
+  echo "distractions.txt is stale: run scripts/build and commit it" >&2
+  exit 1
+fi

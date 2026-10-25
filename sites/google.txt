@@ -1,0 +1,27 @@
+! Google. Verified 2026-10-25, signed in.
+
+! == Tooltips ==
+! Google moves tooltips into an overlay while shown, so match the overlay itself.
+google.*##[id^="osuid_"][jsowner]
+google.*##body > div[ng-non-bindable]
+
+! == Home page ==
+google.*##a[href^="https://about.google/"]
+google.*##a[href^="https://store.google.com/"]
+! Gmail and Images. Google marks top bar links with &ogbl; the apps menu and account
+! button do not carry it and stay.
+google.*##a[href*="&ogbl"]
+google.*##[role="contentinfo"]
+! The row of suggestion chips under the search box, and the classic Search and Lucky buttons.
+google.*##[jsname="Qn9mSd"]
+google.*##input[name="btnK"]
+google.*##input[name="btnI"]
+google.*##[jsname="TLfWuf"]
+
+! == Search box ==
+! Keyboard, voice and lens buttons next to AI Mode.
+google.*##[jscontroller="Y9t9Sc"]
+google.*##[jscontroller="unV4T"]
+google.*##[jscontroller="lpsUAf"]
+! The divider that separated them from the clear button would be left floating.
+google.*##[jsname="s1VaRe"]
