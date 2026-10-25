@@ -2,7 +2,6 @@
 
 ! == Desktop home (www.naver.com) ==
 www.naver.com###ke_kbd_btn
-www.naver.com###search-ai-tab-button
 www.naver.com###ad_premium_area
 www.naver.com##.nbanner_area
 www.naver.com###footer
@@ -17,7 +16,6 @@ www.naver.com##[class*="ContentHeaderView-module__tag_live"]
 ! == Mobile home (m.naver.com) ==
 ! The search bar itself stays; only the doodle behind it goes.
 m.naver.com##.sch_lens
-m.naver.com###MM_AI_TAB
 m.naver.com###MM_logo .sch_logo_bg
 m.naver.com###MM_HOME_NUDGE_BANNER
 m.naver.com##.comp_correction_banner
