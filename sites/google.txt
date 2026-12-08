@@ -1,4 +1,4 @@
-! Google. Verified 2026-10-25, signed in. Home page, search box and layout re-checked 2026-12-08, signed out.
+! Google. Verified 2026-10-25, signed in. Home page and search box re-checked 2026-12-08, signed out.
 
 ! == Tooltips ==
 ! Google moves tooltips into an overlay while shown, so match the overlay itself.
@@ -23,13 +23,3 @@ google.*##[jscontroller="unV4T"]
 google.*##[jscontroller="lpsUAf"]
 ! The divider that separated them from the clear button would be left floating.
 google.*##[jsname="s1VaRe"]
-
-! == Home layout ==
-! With the chips and footer gone, the logo and search box sat at the top with empty space
-! below. Auto margins on both sides center them. The filler under the search box stops
-! growing and keeps 160px: 80px is the height of the top bar, which centers the block in
-! the whole window, and 80px more lifts it a little above the center.
-! Verified 2026-12-08, signed out: about 40px less above than below at a 734px high window.
-google.*#$##sI1XGe { margin-top: auto !important; }
-google.*#$##sI1XGe + div { margin-bottom: auto !important; }
-google.*#$##sI1XGe + div + div { flex-grow: 0 !important; flex-basis: 160px !important; }
