@@ -8,7 +8,7 @@
 ! Hiding rules (##) work in AdGuard's normal blocker. CSS injection rules (#$#) need
 ! the AdGuard Extra extension turned on in Safari.
 
-! Google. Verified 2026-10-25, signed in.
+! Google. Verified 2026-10-25, signed in. Home page, search box and layout re-checked 2026-12-08, signed out.
 
 ! == Tooltips ==
 ! Google moves tooltips into an overlay while shown, so match the overlay itself.
@@ -18,14 +18,12 @@ google.*##body > div[ng-non-bindable]
 ! == Home page ==
 google.*##a[href^="https://about.google/"]
 google.*##a[href^="https://store.google.com/"]
-! Gmail and Images. Google marks top bar links with &ogbl; the apps menu and account
-! button do not carry it and stay.
-google.*##a[href*="&ogbl"]
+! Gmail and Images. Google puts the top bar links in a div marked data-ogbl; the apps menu
+! and account button sit outside it and stay.
+google.*##[data-ogbl]
 google.*##[role="contentinfo"]
-! The row of suggestion chips under the search box, and the classic Search and Lucky buttons.
-google.*##[jsname="Qn9mSd"]
-google.*##input[name="btnK"]
-google.*##input[name="btnI"]
+! The row of suggestion chips under the search box (Create image, Ask about files, Brainstorm).
+google.*##[jsname="aAMpkb"]
 google.*##[jsname="TLfWuf"]
 
 ! == Search box ==
@@ -36,7 +34,17 @@ google.*##[jscontroller="lpsUAf"]
 ! The divider that separated them from the clear button would be left floating.
 google.*##[jsname="s1VaRe"]
 
-! Naver. Verified 2026-10-25.
+! == Home layout ==
+! With the chips and footer gone, the logo and search box sat at the top with empty space
+! below. Auto margins on both sides center them. The filler under the search box stops
+! growing and keeps 160px: 80px is the height of the top bar, which centers the block in
+! the whole window, and 80px more lifts it a little above the center.
+! Verified 2026-12-08, signed out: about 40px less above than below at a 734px high window.
+google.*#$##sI1XGe { margin-top: auto !important; }
+google.*#$##sI1XGe + div { margin-bottom: auto !important; }
+google.*#$##sI1XGe + div + div { flex-grow: 0 !important; flex-basis: 160px !important; }
+
+! Naver. Verified 2026-10-25. Desktop home spacing re-checked 2026-12-08, signed out.
 
 ! == Desktop home (www.naver.com) ==
 www.naver.com###ke_kbd_btn
@@ -120,10 +128,18 @@ www.naver.com#$#[role="region"][aria-label="날씨"] { margin-top: auto !importa
 ! 652px tall and shifts down by half the spare viewport height, never negative. The
 ! shortcut icons sit 20px lower (68px to 88px), which the 652px includes.
 www.naver.com#$#:root { --vc: max(0px, calc((100vh - 652px) / 2 - 52px)); }
-www.naver.com#$##topSearchWrap { padding-top: calc(52px + var(--vc)) !important; }
+! The header also reserves 139px under the shortcut icons for the ad banner, which is hidden
+! (#timeboard-ex stays display: none), so it showed as a gap above the news section. Cut it to
+! 70px. That is the gap the 652px above was measured with.
+www.naver.com#$##topSearchWrap { padding-top: calc(52px + var(--vc)) !important; padding-bottom: 70px !important; }
 www.naver.com#$##search_area { top: calc(52px + var(--vc)) !important; }
 www.naver.com#$##special-logo { top: var(--vc) !important; }
 www.naver.com#$##shortcutArea { margin-top: 88px !important; }
+! The "..." button opens the shortcut panel as an overlay (#shortcutArea.is_expanded,
+! position absolute, top 37px). It should hang from the bottom edge of the search box, 7px
+! overlapping, but the 88px margin above ignores the centering shift. Add --vc, and use the
+! 68px the panel had before the icons were lowered.
+www.naver.com#$##shortcutArea.is_expanded { margin-top: calc(68px + var(--vc)) !important; }
 ! The seasonal logo has its caption (the artist link) baked into the left 150px of the
 ! image, so it cannot be hidden by selector. Clip the image instead.
 www.naver.com#$##special-logo .event_bg_wrap { clip-path: inset(0 0 0 150px) !important; }
