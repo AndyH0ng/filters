@@ -126,10 +126,10 @@ www.naver.com#$##search_area { top: calc(52px + var(--vc)) !important; }
 www.naver.com#$##special-logo { top: var(--vc) !important; }
 www.naver.com#$##shortcutArea { margin-top: 88px !important; }
 ! The "..." button opens the shortcut panel as an overlay (#shortcutArea.is_expanded,
-! position absolute, top 37px). It should hang from the bottom edge of the search box, 7px
-! overlapping, but the 88px margin above ignores the centering shift. Add --vc, and use the
-! 68px the panel had before the icons were lowered.
-www.naver.com#$##shortcutArea.is_expanded { margin-top: calc(68px + var(--vc)) !important; }
+! position absolute, top 37px, 15px padding). Keep its icon row on the closed row, so the
+! icons do not jump when it opens: the same 88px plus the centering shift.
+! Verified 2026-12-08: closed and open rows both at 184.5px in an 845px high window.
+www.naver.com#$##shortcutArea.is_expanded { margin-top: calc(88px + var(--vc)) !important; }
 ! The seasonal logo has its caption (the artist link) baked into the left 150px of the
 ! image, so it cannot be hidden by selector. Clip the image instead.
 www.naver.com#$##special-logo .event_bg_wrap { clip-path: inset(0 0 0 150px) !important; }
