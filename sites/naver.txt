@@ -1,11 +1,14 @@
-! Naver. Verified 2026-10-25. Desktop home spacing re-checked 2026-12-08, signed out.
+! == Naver ==
+! Verified: 2026-10-25.
+! Desktop home layout: 2026-12-11, signed out.
 
-! == Desktop home (www.naver.com) ==
+! -- Desktop home (www.naver.com) --
 www.naver.com###ke_kbd_btn
 www.naver.com###ad_premium_area
 www.naver.com##.nbanner_area
 www.naver.com###footer
-! The recommended feed with all its tabs.
+
+! Recommended feed, widgets and market panel.
 www.naver.com###feed
 www.naver.com###widgetboard
 www.naver.com##[role="region"][aria-label="증시"]
@@ -13,7 +16,7 @@ www.naver.com##[class*="SettingView-module__layer_setting"]
 www.naver.com##[class*="RightWidget-module__link_download"]
 www.naver.com##[class*="ContentHeaderView-module__tag_live"]
 
-! == Mobile home (m.naver.com) ==
+! -- Mobile home (m.naver.com) --
 ! The search bar itself stays; only the doodle behind it goes.
 m.naver.com##.sch_lens
 m.naver.com###MM_logo .sch_logo_bg
@@ -21,25 +24,27 @@ m.naver.com###MM_HOME_NUDGE_BANNER
 m.naver.com##.comp_correction_banner
 m.naver.com##.main_footer
 
-! == Side menu (m.naver.com/aside, also the iframe behind the desktop hamburger menu) ==
+! -- Side menu (m.naver.com/aside) --
+! Also used in the desktop hamburger menu's iframe.
 m.naver.com##.section_notice
 m.naver.com##.ss_service_card.type_recommend
 m.naver.com##.ss_service_partner
 m.naver.com##.sa_empty_ad
 m.naver.com##.ico_new
 
-! == Search results (desktop and mobile) ==
-! Result blocks carry a stable data-meta-ssuid naming their kind: clip, qra (people also
-! search), influencer; ugB_pkR is the brand content block. Web, blog and news results stay.
+! -- Search results (desktop and mobile) --
+! Clips, related searches (qra), influencers and brand content (ugB_pkR).
+! Stable data-meta attributes identify each kind; web, blog and news results stay.
 search.naver.com,m.search.naver.com##[data-meta-ssuid="clip"]
 search.naver.com,m.search.naver.com##[data-meta-ssuid="qra"]
 search.naver.com,m.search.naver.com##[data-meta-ssuid="influencer"]
 search.naver.com,m.search.naver.com##[data-meta-area="ugB_pkR"]
+
 ! AI tab (desktop tab.ait.all, mobile tab.m_ait.all) and ad links.
 search.naver.com,m.search.naver.com##a.tab[href*="ait.all"]
 search.naver.com,m.search.naver.com##.api_ad_link
-! PowerLink section (titled "관련 광고"). Seen on desktop with a commercial query
-! (보험 비교); not checked on mobile.
+
+! PowerLink ("관련 광고"): verified on desktop with "보험 비교"; mobile unverified.
 search.naver.com,m.search.naver.com##.ad_section
 search.naver.com##._kgs_webtoon
 search.naver.com##.gnb_ico_num
@@ -47,7 +52,7 @@ search.naver.com###sub_pack
 search.naver.com###ke_kbd_btn
 m.search.naver.com##.btn_voice
 
-! == Article pages (n.news.naver.com) ==
+! -- Article pages (n.news.naver.com) --
 ! Only the article and its comments stay.
 n.news.naver.com##header.as_gnb
 n.news.naver.com##.media_end_head_channel
@@ -60,9 +65,9 @@ n.news.naver.com##.outside_area
 n.news.naver.com##aside.main_aside
 n.news.naver.com##.u_ft
 
-! == Shopping home (shopping.naver.com) ==
-! Feed module ids look like 9-TAG_FOR_YOU_ADVERTISE; match the kind after the number,
-! which stays put when the order changes. Personalized picks stay.
+! -- Shopping home (shopping.naver.com) --
+! Match module kinds after the numeric prefix (e.g. 9-TAG_FOR_YOU_ADVERTISE).
+! These survive feed reordering. Personalized picks stay.
 shopping.naver.com##[class*="homePageResponsive_banner"]
 shopping.naver.com##[class*="homePageResponsive_quick_link"]
 shopping.naver.com##[class*="contentModuleWrapper_content_module_wrapper"][id*="ADVERTISE"]
@@ -72,31 +77,47 @@ shopping.naver.com##[class*="contentModuleWrapper_content_module_wrapper"][id*="
 shopping.naver.com##[class*="_footer_footer_"]
 shopping.naver.com##.gnb_ico_num
 
-! == CSS injection (needs AdGuard Extra) ==
-! Desktop home: with the stock panel and widget board gone the right column ends 10px
-! above the news section. Make it as tall as the news card (426px) and push the weather
-! panel to its bottom so the bottoms line up.
+! -- Desktop home: panel layout (CSS injection; needs AdGuard Extra) --
+! Keep the right column in document flow after hiding the feed and widgets.
+! Safari, 2026-12-11: scrollY 0/1/20/39 and back caused jumps of up to 198px.
+www.naver.com#$##right-content-area { position: static !important; }
+
+! Remove the hidden banner's 16px sibling margin above news.
+! Safari, 2026-12-11: at 845px viewport height, both columns span y=322.5..748.5.
+www.naver.com#$##newsstand { margin-top: 0 !important; }
+
+! Match the 426px news card; push weather to the bottom of the right column.
 www.naver.com#$#[class*="Layout-module__right_top"] { display: flex !important; flex-direction: column !important; min-height: 426px !important; }
 www.naver.com#$#[role="region"][aria-label="날씨"] { margin-top: auto !important; }
-! Desktop home: center the search box down to the news section vertically. The block is
-! 652px tall and shifts down by half the spare viewport height, never negative. The
-! shortcut icons sit 20px lower (68px to 88px), which the 652px includes.
+
+! -- Desktop home: vertical spacing (CSS injection) --
+! Center the 652px block from search through news using spare viewport height.
+! This includes the shortcut row's extra 20px (68px to 88px); never shift upward.
 www.naver.com#$#:root { --vc: max(0px, calc((100vh - 652px) / 2 - 52px)); }
-! The header also reserves 139px under the shortcut icons for the ad banner, which is hidden
-! (#timeboard-ex stays display: none), so it showed as a gap above the news section. Cut it to
-! 70px. That is the gap the 652px above was measured with.
+
+! Reduce the hidden ad's reserved gap from 139px to 70px (#timeboard-ex stays hidden).
 www.naver.com#$##topSearchWrap { padding-top: calc(52px + var(--vc)) !important; padding-bottom: 70px !important; }
 www.naver.com#$##search_area { top: calc(52px + var(--vc)) !important; }
 www.naver.com#$##special-logo { top: var(--vc) !important; }
 www.naver.com#$##shortcutArea { margin-top: 88px !important; }
-! The "..." button opens the shortcut panel as an overlay (#shortcutArea.is_expanded,
-! position absolute, top 37px, 15px padding). Keep its icon row on the closed row, so the
-! icons do not jump when it opens: the same 88px plus the centering shift.
-! Verified 2026-12-08: closed and open rows both at 184.5px in an 845px high window.
+
+! -- Desktop home: shortcut row (CSS injection) --
+! Other filters hide the ad; undo its compressed margins and reserved space.
+! Match the 708px search box, adding 15px per side to the expanded panel.
+! Safari, 2026-12-11: closed/open rows x=366..1073.91; search x=366..1074.
+www.naver.com#$##shortcutArea { width: 708px !important; }
+www.naver.com#$##shortcutArea .shortcut_list { justify-content: space-between !important; }
+www.naver.com#$##shortcutArea .shortcut_list > .shortcut_item { margin-left: 0 !important; }
+www.naver.com#$##shortcutArea.is_expanded { width: 738px !important; padding-left: 15px !important; padding-right: 15px !important; }
+
+! Keep the row at the same height when "..." opens the absolute-positioned panel.
+! Verified 2026-12-08: closed/open y=184.5 at 845px viewport height.
 www.naver.com#$##shortcutArea.is_expanded { margin-top: calc(88px + var(--vc)) !important; }
-! The seasonal logo has its caption (the artist link) baked into the left 150px of the
-! image, so it cannot be hidden by selector. Clip the image instead.
+
+! -- Desktop home: seasonal logo (CSS injection) --
+! The caption is baked into the image's left 150px; clip that part.
 www.naver.com#$##special-logo .event_bg_wrap { clip-path: inset(0 0 0 150px) !important; }
-! Article pages: with the side columns gone the article would sit at the left. Shrink
-! its wrapper to the article width, which centers it.
+
+! -- Article pages: layout (CSS injection) --
+! Center the article after hiding its side columns.
 n.news.naver.com#$#.ct_scroll_wrapper { width: 750px !important; }

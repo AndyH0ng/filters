@@ -1,25 +1,28 @@
-! Google. Verified 2026-10-25, signed in. Home page and search box re-checked 2026-12-08, signed out.
+! == Google ==
+! Verified: 2026-10-25, signed in.
+! Home page and search box: 2026-12-08, signed out.
 
-! == Tooltips ==
+! -- Tooltips --
 ! Google moves tooltips into an overlay while shown, so match the overlay itself.
 google.*##[id^="osuid_"][jsowner]
 google.*##body > div[ng-non-bindable]
 
-! == Home page ==
+! -- Home page --
 google.*##a[href^="https://about.google/"]
 google.*##a[href^="https://store.google.com/"]
-! Gmail and Images. Google puts the top bar links in a div marked data-ogbl; the apps menu
-! and account button sit outside it and stay.
+
+! Gmail and Images only; the apps menu and account button stay.
 google.*##[data-ogbl]
 google.*##[role="contentinfo"]
-! The row of suggestion chips under the search box (Create image, Ask about files, Brainstorm).
+
+! Suggestion chips below search (Create image, Ask about files, Brainstorm).
 google.*##[jsname="aAMpkb"]
 google.*##[jsname="TLfWuf"]
 
-! == Search box ==
+! -- Search box --
 ! Keyboard, voice and lens buttons next to AI Mode.
 google.*##[jscontroller="Y9t9Sc"]
 google.*##[jscontroller="unV4T"]
 google.*##[jscontroller="lpsUAf"]
-! The divider that separated them from the clear button would be left floating.
+! Remove their divider next to the clear button.
 google.*##[jsname="s1VaRe"]
