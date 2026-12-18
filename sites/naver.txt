@@ -55,6 +55,8 @@ m.search.naver.com##.btn_voice
 ! -- Article pages (n.news.naver.com) --
 ! Only the article and its comments stay.
 n.news.naver.com##header.as_gnb
+! /mnews/ addresses (phones, links from m.naver.com) use a different header class.
+n.news.naver.com##header.as_gnb_mnews
 n.news.naver.com##.media_end_head_channel
 n.news.naver.com##.ofhd_float_subscribe
 n.news.naver.com##.related_issue
@@ -64,6 +66,10 @@ n.news.naver.com##.feed_wrapper
 n.news.naver.com##.outside_area
 n.news.naver.com##aside.main_aside
 n.news.naver.com##.u_ft
+
+! The subscribe banner below the byline. The reporter card, the outlet's picks
+! and Naver promotions stay. Safari, 2026-12-19: on 8 of 8 sampled articles.
+n.news.naver.com###channelBanner
 
 ! -- Shopping home (shopping.naver.com) --
 ! Match module kinds after the numeric prefix (e.g. 9-TAG_FOR_YOU_ADVERTISE).
