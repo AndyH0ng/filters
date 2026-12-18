@@ -119,5 +119,9 @@ www.naver.com#$##shortcutArea.is_expanded { margin-top: calc(88px + var(--vc)) !
 www.naver.com#$##special-logo .event_bg_wrap { clip-path: inset(0 0 0 150px) !important; }
 
 ! -- Article pages: layout (CSS injection) --
-! Center the article after hiding its side columns.
-n.news.naver.com#$#.ct_scroll_wrapper { width: 750px !important; }
+! Center the article after hiding its side columns. Phones get the same page,
+! which goes two-column at 1025px; below that the width would force 750px.
+! The 8px divider sits at left: 634px and would scroll the page sideways.
+! Chrome, 2026-12-19: 393px stays 393px wide; 1280px centers 750px at x=265.
+n.news.naver.com#$#@media (min-width: 1025px) { .ct_scroll_wrapper { width: 750px !important; } }
+n.news.naver.com#$#@media (min-width: 1025px) { .ct_scroll_wrapper::before { display: none !important; } }
