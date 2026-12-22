@@ -8,11 +8,13 @@ youtube.com##yt-tooltip
 youtube.com##.ytp-tooltip:not(.ytp-preview)
 
 ! -- Sidebar --
-! Home and Shorts are the first section; the collapsed sidebar's first entry is Home.
-youtube.com##ytd-guide-renderer #sections > ytd-guide-section-renderer:first-child
-youtube.com##ytd-mini-guide-renderer #items > ytd-mini-guide-entry-renderer:first-child
+! Verified: 2026-12-23, signed out, expanded and collapsed.
+! Home and Shorts, matched one by one. They now share a section with
+! Subscriptions, so hiding the first section empties the whole sidebar.
+youtube.com##ytd-guide-renderer a#endpoint[href="/"]
 youtube.com##a#endpoint[title="Shorts"]
-youtube.com##ytd-mini-guide-entry-renderer[aria-label="Shorts"]
+youtube.com##ytd-mini-guide-entry-renderer a[href="/"]
+youtube.com##ytd-mini-guide-entry-renderer a[href^="/shorts"]
 
 ! Explore and later sections, counted in the signed-in sidebar.
 ! Signed out, this removes fewer sections.
@@ -24,7 +26,9 @@ youtube.com##ytd-rich-shelf-renderer[is-shorts]
 youtube.com##ytd-reel-shelf-renderer
 youtube.com##ytd-feed-filter-chip-bar-renderer
 youtube.com###voice-search-button
-youtube.com##ytd-masthead #end ytd-button-renderer
+! The Create button. Sign in uses the same element but holds a link, so it stays.
+! Signed out checked 2026-12-23; the Create button itself was not rechecked.
+youtube.com##ytd-masthead #end ytd-button-renderer button
 youtube.com##ytd-masthead .ytSpecIconBadgeShapeBadge
 
 ! Virtual keyboard icon inside search.
