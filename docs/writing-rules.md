@@ -7,6 +7,8 @@
 | `domain##selector` | hides elements | AdGuard's normal blocker; Safari compiles it once, so pages pay nothing |
 | `domain#$#selector { css }` | injects CSS | the AdGuard Extra extension; used only to move or resize things hiding cannot |
 
+Either kind can start with `[$path=/news/]` to apply only where the address path contains that text.
+
 Prefer hiding. Use injection only when removing a distraction leaves a layout gap that needs closing.
 
 ## Finding a stable selector
@@ -23,6 +25,14 @@ Avoid `:has()` and `:contains()`: they are slower and cannot run in Safari's nat
 ## Verifying
 
 Open the page in a browser, add the rule's CSS in the developer tools, and look at the result and at the layout around the hole it leaves. Date the section comment in `sites/<site>.txt` when you do. A rule that was never seen working is a guess; say so in its comment.
+
+A domain rule runs on every page of the site, not just the one it was written for. Before committing, also look at:
+
+- the home page and a section page
+- a few other articles, on desktop and on a phone
+- a narrow desktop window, scrolled sideways: nothing may be cut off without a way to reach it
+
+Limit layout changes made for articles with `[$path=...]`.
 
 ## Typos that silently disable a rule
 

@@ -1,6 +1,8 @@
 ! == JoongAng Ilbo ==
 ! Only the article and its comments stay; so do the header, bookmark and
 ! summary buttons.
+! Chromium, 2026-12-24, signed out: home, politics section and five articles,
+! desktop and phone.
 www.joongang.co.kr##.btn_share
 www.joongang.co.kr##.btn_print
 www.joongang.co.kr###footer
@@ -10,6 +12,8 @@ www.joongang.co.kr##.empathy_wrap
 www.joongang.co.kr##.article ~ .row
 ! Paid-series picks that load late, and the floating right column. "1min" Q&A stays.
 www.joongang.co.kr##.plus_insight
+! Related stories in the middle of some articles.
+www.joongang.co.kr##.ab_related_article
 www.joongang.co.kr###article-right-floating-area
 
 ! -- Ad boxes, sponsored recommendations and back-to-top --
@@ -30,6 +34,8 @@ www.joongang.co.kr##.sticky_menu .tooltip_1min_wrap > .tooltip_1min[role="toolti
 www.joongang.co.kr##.layer_popup.layer_for_you
 
 ! -- Promotions --
+! Newsletter sign-up inside some articles.
+www.joongang.co.kr##.sub_news_espresso
 ! "앱에서만 제공되는 편의 기능", below the comments.
 www.joongang.co.kr##.goto-app-notice
 ! "Add to Google", reporter subscribe, and the paid Plus button and popup.

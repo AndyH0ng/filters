@@ -1,8 +1,9 @@
 ! == Dong-A Ilbo ==
 ! Only the article and its comments stay; so do the header and bookmark button.
+! Chromium, 2026-12-24, signed out: home, politics section and five articles,
+! desktop and phone.
 www.donga.com##.share_area
-www.donga.com##.btn_print
-! On narrow windows the site forces the button visible; the id outranks that.
+! On narrow windows the site forces print visible; the id outranks that.
 www.donga.com###contents .btn_print
 www.donga.com###footer
 
@@ -16,6 +17,8 @@ www.donga.com##.is_trend_parent
 www.donga.com##.view_foot
 www.donga.com##.expression_wrap
 www.donga.com###d_special
+! Running-issue box with a subscribe button, on some articles.
+www.donga.com##.subscribe_wrap.issue_sub
 ! "지금 뜨는 뉴스", below the comments.
 www.donga.com##.sub_inner .sub_news_sec
 

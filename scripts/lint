@@ -4,8 +4,9 @@ import re
 import sys
 from pathlib import Path
 
-HIDE = re.compile(r"^(?P<domains>[^#\s]+)##(?P<selector>\S.*)$")
-INJECT = re.compile(r"^(?P<domains>[^#\s]+)#\$#(?P<body>\S.*)$")
+PATH = r"^(?:\[\$path=(?P<path>/[^\s\]]*)\])?"  # optional [$path=/news/] prefix
+HIDE = re.compile(PATH + r"(?P<domains>[^#\s\[\]]+)##(?P<selector>\S.*)$")
+INJECT = re.compile(PATH + r"(?P<domains>[^#\s\[\]]+)#\$#(?P<body>\S.*)$")
 DOMAIN = re.compile(r"^(~?[a-z0-9*]([a-z0-9.*-]*[a-z0-9*])?)$")
 BANNED_TEXT = "\u2014"  # em dash, kept out of comments and rules
 

@@ -1,9 +1,12 @@
 ! == KBS News ==
 ! Only the article, reporter and comments stay; so does the header.
 ! Desktop and mobile share the host but not the markup.
+! Chromium, 2026-12-24, signed out: home, politics section and five articles,
+! desktop and phone.
 news.kbs.co.kr###footer
 
 ! -- Floating buttons: share, print (named "copy") and like --
+! Matched in the page source; the floating bar was not seen open on articles.
 news.kbs.co.kr##.aside-share
 news.kbs.co.kr##.aside-copy
 news.kbs.co.kr##.aside-like
@@ -17,6 +20,9 @@ news.kbs.co.kr##.view-hot-click
 news.kbs.co.kr##.today-hotclick
 news.kbs.co.kr##.most-viewed-news
 news.kbs.co.kr##.contents-side
+! Regional stories, below broadcasts from local stations (desktop, phone).
+news.kbs.co.kr##.view-region-news
+news.kbs.co.kr##.view-headline-news
 
 ! -- Back-to-top --
 news.kbs.co.kr##.top-btn
@@ -35,16 +41,18 @@ news.kbs.co.kr##.artical-btm
 ! -- Desktop: layout (CSS injection; needs AdGuard Extra) --
 ! Center the 960px article after hiding the right column.
 news.kbs.co.kr#$#.contents-main { margin-left: auto !important; margin-right: auto !important; }
-! The site is fixed at 1280px, so smaller windows scroll sideways. Let it shrink.
-news.kbs.co.kr#$#body, #header { min-width: 0 !important; }
-news.kbs.co.kr#$##wrap { overflow-x: clip !important; }
-news.kbs.co.kr#$#.header-top-menu, .header-title-menu, .header-nav, .contents-layout, .contents-main, #msg { max-width: 100% !important; box-sizing: border-box !important; }
+! The site is fixed at 1280px, so smaller windows scroll sideways. Let it shrink,
+! on articles only: home and section pages would lose their right-hand stories.
+[$path=/news/pc/view/]news.kbs.co.kr#$#body, #header { min-width: 0 !important; }
+[$path=/news/pc/view/]news.kbs.co.kr#$#.header-top-menu, .header-title-menu, .header-nav, .contents-layout, .contents-main, #msg { max-width: 100% !important; box-sizing: border-box !important; }
 ! Narrow windows: a one-line menu that swipes, no date, weather or side buttons.
-news.kbs.co.kr#$#@media (max-width: 760px) { .weather-login-menu .today, .weather-login-menu .weather { display: none !important; } }
-news.kbs.co.kr#$#@media (max-width: 760px) { .disaster-portal-link, .report-live-menu { display: none !important; } }
-news.kbs.co.kr#$#@media (max-width: 760px) { .nav-menu { width: 100% !important; min-width: 0 !important; } }
-news.kbs.co.kr#$#@media (max-width: 760px) { .nav-links { min-width: 0 !important; overflow-x: auto !important; scrollbar-width: none !important; } }
-news.kbs.co.kr#$#@media (max-width: 760px) { .nav-links > li { flex: none !important; white-space: nowrap !important; } }
-news.kbs.co.kr#$#@media (max-width: 760px) { .hamburger-search-btns { flex: none !important; } }
+[$path=/news/pc/view/]news.kbs.co.kr#$#@media (max-width: 760px) { .weather-login-menu .today, .weather-login-menu .weather { display: none !important; } }
+[$path=/news/pc/view/]news.kbs.co.kr#$#@media (max-width: 760px) { .disaster-portal-link, .report-live-menu { display: none !important; } }
+[$path=/news/pc/view/]news.kbs.co.kr#$#@media (max-width: 760px) { .nav-menu { width: 100% !important; min-width: 0 !important; } }
+[$path=/news/pc/view/]news.kbs.co.kr#$#@media (max-width: 760px) { .nav-links { min-width: 0 !important; overflow-x: auto !important; scrollbar-width: none !important; } }
+[$path=/news/pc/view/]news.kbs.co.kr#$#@media (max-width: 760px) { .nav-links > li { flex: none !important; white-space: nowrap !important; } }
+[$path=/news/pc/view/]news.kbs.co.kr#$#@media (max-width: 760px) { .hamburger-search-btns { flex: none !important; } }
 ! The player has a fixed 912px size; scale it with the window.
-news.kbs.co.kr#$#@media (max-width: 960px) { #playerElement { width: 100% !important; height: auto !important; aspect-ratio: 16 / 9 !important; } }
+[$path=/news/pc/view/]news.kbs.co.kr#$#@media (max-width: 960px) { #playerElement { width: 100% !important; height: auto !important; aspect-ratio: 16 / 9 !important; } }
+! Previous/next stories under a video: drop the thumbnails when they no longer fit.
+[$path=/news/pc/view/]news.kbs.co.kr#$#@media (max-width: 600px) { .prev-next-links img { display: none !important; } }
