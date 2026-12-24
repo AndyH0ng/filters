@@ -16,12 +16,28 @@ www.naver.com##[class*="SettingView-module__layer_setting"]
 www.naver.com##[class*="RightWidget-module__link_download"]
 www.naver.com##[class*="ContentHeaderView-module__tag_live"]
 
+! -- Naver's own app promotion: Bird (AI agent) and Whale --
+! Top strip, download card, search box dropdown and weather results.
+! Chromium, 2026-12-24, signed out: home and "날씨" on desktop, "날씨" on mobile.
+! The dropdown banners are matched in the page source; not seen open.
+www.naver.com###whale-banner
+www.naver.com###whale-banner-bottom
+www.naver.com,search.naver.com##.atcmp_banner_wrap
+search.naver.com##.ban_bud_wrap
+search.naver.com##.ban_bud_download
+m.search.naver.com###sb-kh-banner
+search.naver.com,m.search.naver.com##.bird_banner_area
+! Only Bird's doodle goes; other seasonal logos stay.
+www.naver.com###special-logo img[alt^="버드"]
+
 ! -- Mobile home (m.naver.com) --
 ! The search bar itself stays; only the doodle behind it goes.
 m.naver.com##.sch_lens
 m.naver.com###MM_logo .sch_logo_bg
 m.naver.com###MM_HOME_NUDGE_BANNER
 m.naver.com##.comp_correction_banner
+! Feed card promoting Naver's own apps ("버드에게 맡겨보세요"). Chromium, 2026-12-24.
+m.naver.com##[data-block-type="BLOCK-SEARCH-NAVER-APP-PROMOTION-BANNER"]
 m.naver.com##.main_footer
 
 ! -- Side menu (m.naver.com/aside) --
