@@ -35,6 +35,11 @@ mnews.sbs.co.kr##.fly_btn_top
 
 ! "제보", "LIVE" and "숏뉴스" buttons in the header.
 news.sbs.co.kr##.w_head_v2 .w_btns
+mnews.sbs.co.kr##.gnb_r .b_live
+mnews.sbs.co.kr##.gnb_r .b_report
+mnews.sbs.co.kr##.gnb_r .b_shorts
+! Floating LIVE headline: bottom left on desktop, top on phones.
+news.sbs.co.kr,mnews.sbs.co.kr##div.w_prom_rolling
 
 ! -- Promotions --
 ! "2026 올해의 뉴스" banner below the article text.
@@ -47,3 +52,11 @@ news.sbs.co.kr#$#.w_article_left { padding-right: 0 !important; }
 ! The site is fixed at 1300px, so smaller windows scroll sideways. Let it shrink.
 news.sbs.co.kr#$##wrap { min-width: 0 !important; overflow-x: clip !important; }
 news.sbs.co.kr#$#.w_inner, .w_article, .w_top_cs { max-width: 100% !important; box-sizing: border-box !important; }
+! Narrow windows: logo on the left, a one-line menu that swipes, no date or links.
+news.sbs.co.kr#$#@media (max-width: 760px) { .w_head_v2 .w_date, .w_head_v2 .w_quick, .w_head_v2 .search_swiper { display: none !important; } }
+news.sbs.co.kr#$#@media (max-width: 760px) { .w_inner { padding-left: 15px !important; } }
+news.sbs.co.kr#$#@media (max-width: 760px) { .w_head_v2 .w_logo_v2 { margin: 0 !important; text-align: left !important; } }
+news.sbs.co.kr#$#@media (max-width: 760px) { .w_head_v2 .w_logo_v2 .logo { display: inline-block !important; margin: 0 !important; } }
+news.sbs.co.kr#$#@media (max-width: 760px) { .w_head_v2 .b_menu { left: 0 !important; } }
+news.sbs.co.kr#$#@media (max-width: 760px) { .w_head_v2 .gnb { display: flex !important; overflow-x: auto !important; scrollbar-width: none !important; } }
+news.sbs.co.kr#$#@media (max-width: 760px) { .w_head_v2 .gnb > li { flex: none !important; white-space: nowrap !important; } }

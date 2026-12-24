@@ -115,7 +115,12 @@ www.joongang.co.kr##.btn_fontsize
 ! The long selector outranks the site forcing it visible.
 www.joongang.co.kr##.sticky_menu .tooltip_1min_wrap > .tooltip_1min[role="tooltip"]
 
+! "For You" popup that slides in near the end of the article.
+www.joongang.co.kr##.layer_popup.layer_for_you
+
 ! -- Promotions --
+! "앱에서만 제공되는 편의 기능", below the comments.
+www.joongang.co.kr##.goto-app-notice
 ! "Add to Google", reporter subscribe, and the paid Plus button and popup.
 www.joongang.co.kr##.googlebtn
 www.joongang.co.kr##.btn_subscribe
@@ -163,6 +168,15 @@ news.kbs.co.kr#$#.contents-main { margin-left: auto !important; margin-right: au
 news.kbs.co.kr#$#body, #header { min-width: 0 !important; }
 news.kbs.co.kr#$##wrap { overflow-x: clip !important; }
 news.kbs.co.kr#$#.header-top-menu, .header-title-menu, .header-nav, .contents-layout, .contents-main, #msg { max-width: 100% !important; box-sizing: border-box !important; }
+! Narrow windows: a one-line menu that swipes, no date, weather or side buttons.
+news.kbs.co.kr#$#@media (max-width: 760px) { .weather-login-menu .today, .weather-login-menu .weather { display: none !important; } }
+news.kbs.co.kr#$#@media (max-width: 760px) { .disaster-portal-link, .report-live-menu { display: none !important; } }
+news.kbs.co.kr#$#@media (max-width: 760px) { .nav-menu { width: 100% !important; min-width: 0 !important; } }
+news.kbs.co.kr#$#@media (max-width: 760px) { .nav-links { min-width: 0 !important; overflow-x: auto !important; scrollbar-width: none !important; } }
+news.kbs.co.kr#$#@media (max-width: 760px) { .nav-links > li { flex: none !important; white-space: nowrap !important; } }
+news.kbs.co.kr#$#@media (max-width: 760px) { .hamburger-search-btns { flex: none !important; } }
+! The player has a fixed 912px size; scale it with the window.
+news.kbs.co.kr#$#@media (max-width: 960px) { #playerElement { width: 100% !important; height: auto !important; aspect-ratio: 16 / 9 !important; } }
 
 ! == Naver ==
 ! Verified: 2026-10-25.
@@ -358,6 +372,11 @@ mnews.sbs.co.kr##.fly_btn_top
 
 ! "제보", "LIVE" and "숏뉴스" buttons in the header.
 news.sbs.co.kr##.w_head_v2 .w_btns
+mnews.sbs.co.kr##.gnb_r .b_live
+mnews.sbs.co.kr##.gnb_r .b_report
+mnews.sbs.co.kr##.gnb_r .b_shorts
+! Floating LIVE headline: bottom left on desktop, top on phones.
+news.sbs.co.kr,mnews.sbs.co.kr##div.w_prom_rolling
 
 ! -- Promotions --
 ! "2026 올해의 뉴스" banner below the article text.
@@ -370,6 +389,14 @@ news.sbs.co.kr#$#.w_article_left { padding-right: 0 !important; }
 ! The site is fixed at 1300px, so smaller windows scroll sideways. Let it shrink.
 news.sbs.co.kr#$##wrap { min-width: 0 !important; overflow-x: clip !important; }
 news.sbs.co.kr#$#.w_inner, .w_article, .w_top_cs { max-width: 100% !important; box-sizing: border-box !important; }
+! Narrow windows: logo on the left, a one-line menu that swipes, no date or links.
+news.sbs.co.kr#$#@media (max-width: 760px) { .w_head_v2 .w_date, .w_head_v2 .w_quick, .w_head_v2 .search_swiper { display: none !important; } }
+news.sbs.co.kr#$#@media (max-width: 760px) { .w_inner { padding-left: 15px !important; } }
+news.sbs.co.kr#$#@media (max-width: 760px) { .w_head_v2 .w_logo_v2 { margin: 0 !important; text-align: left !important; } }
+news.sbs.co.kr#$#@media (max-width: 760px) { .w_head_v2 .w_logo_v2 .logo { display: inline-block !important; margin: 0 !important; } }
+news.sbs.co.kr#$#@media (max-width: 760px) { .w_head_v2 .b_menu { left: 0 !important; } }
+news.sbs.co.kr#$#@media (max-width: 760px) { .w_head_v2 .gnb { display: flex !important; overflow-x: auto !important; scrollbar-width: none !important; } }
+news.sbs.co.kr#$#@media (max-width: 760px) { .w_head_v2 .gnb > li { flex: none !important; white-space: nowrap !important; } }
 
 ! == Yonhap News TV ==
 ! Only the article stays; so does the header.
@@ -395,6 +422,9 @@ m.yonhapnewstv.co.kr##.topBtn
 www.yonhapnewstv.co.kr,m.yonhapnewstv.co.kr##.article-set .ico-voice
 www.yonhapnewstv.co.kr,m.yonhapnewstv.co.kr##.article-set .ico-font
 
+! Header links: 산업안전, 장애인 서비스, 제보 and LIVE.
+www.yonhapnewstv.co.kr##.header-right
+
 ! -- Promotions --
 ! "Add jebo23 as a friend" links.
 www.yonhapnewstv.co.kr,m.yonhapnewstv.co.kr##.jebo-sns
@@ -412,9 +442,20 @@ www.yonhapnewstv.co.kr#$#.header-inner, .header-left, .article-body, .article-le
 ! Keep the menu on one line in those windows.
 www.yonhapnewstv.co.kr#$#@media (max-width: 1219px) { .header-inner { padding-left: 20px !important; padding-right: 20px !important; } }
 www.yonhapnewstv.co.kr#$#@media (max-width: 1219px) { .gnb { gap: 16px !important; } }
-www.yonhapnewstv.co.kr#$#@media (max-width: 1219px) { .gnb li, .header-right li { white-space: nowrap !important; } }
+www.yonhapnewstv.co.kr#$#@media (max-width: 1219px) { .gnb li { white-space: nowrap !important; } }
 www.yonhapnewstv.co.kr#$#@media (max-width: 940px) { .gnb li { font-size: 16px !important; } }
 www.yonhapnewstv.co.kr#$#@media (max-width: 940px) { .gnb { gap: 12px !important; } }
+! Narrower still: the menu swipes, and the date and weather go.
+www.yonhapnewstv.co.kr#$#@media (max-width: 760px) { .header-top .date, .header-top .weather { display: none !important; } }
+www.yonhapnewstv.co.kr#$#@media (max-width: 760px) { .gnb { min-width: 0 !important; overflow-x: auto !important; scrollbar-width: none !important; } }
+www.yonhapnewstv.co.kr#$#@media (max-width: 760px) { .gnb li, .menu-btns { flex: none !important; } }
+www.yonhapnewstv.co.kr#$#@media (max-width: 760px) { .menu-btns { padding-left: 16px !important; } }
+! Keep 20px beside the title and text once the window is narrower than they are.
+www.yonhapnewstv.co.kr#$#@media (max-width: 800px) { .article-inheader, .article-body { width: auto !important; margin-left: 20px !important; margin-right: 20px !important; } }
+
+! The player has a fixed 740px size; scale it with the window.
+www.yonhapnewstv.co.kr#$#@media (max-width: 800px) { .videoWrap .mejs__container, .videoWrap video, .videoWrap .mejs__layers, .videoWrap .mejs__layer { width: 100% !important; height: auto !important; aspect-ratio: 16 / 9 !important; } }
+www.yonhapnewstv.co.kr#$#@media (max-width: 800px) { .videoWrap .mejs__poster { background-size: cover !important; } }
 
 ! == YouTube ==
 ! Verified: 2026-10-25, signed in.

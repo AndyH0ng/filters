@@ -22,6 +22,9 @@ m.yonhapnewstv.co.kr##.topBtn
 www.yonhapnewstv.co.kr,m.yonhapnewstv.co.kr##.article-set .ico-voice
 www.yonhapnewstv.co.kr,m.yonhapnewstv.co.kr##.article-set .ico-font
 
+! Header links: 산업안전, 장애인 서비스, 제보 and LIVE.
+www.yonhapnewstv.co.kr##.header-right
+
 ! -- Promotions --
 ! "Add jebo23 as a friend" links.
 www.yonhapnewstv.co.kr,m.yonhapnewstv.co.kr##.jebo-sns
@@ -39,6 +42,17 @@ www.yonhapnewstv.co.kr#$#.header-inner, .header-left, .article-body, .article-le
 ! Keep the menu on one line in those windows.
 www.yonhapnewstv.co.kr#$#@media (max-width: 1219px) { .header-inner { padding-left: 20px !important; padding-right: 20px !important; } }
 www.yonhapnewstv.co.kr#$#@media (max-width: 1219px) { .gnb { gap: 16px !important; } }
-www.yonhapnewstv.co.kr#$#@media (max-width: 1219px) { .gnb li, .header-right li { white-space: nowrap !important; } }
+www.yonhapnewstv.co.kr#$#@media (max-width: 1219px) { .gnb li { white-space: nowrap !important; } }
 www.yonhapnewstv.co.kr#$#@media (max-width: 940px) { .gnb li { font-size: 16px !important; } }
 www.yonhapnewstv.co.kr#$#@media (max-width: 940px) { .gnb { gap: 12px !important; } }
+! Narrower still: the menu swipes, and the date and weather go.
+www.yonhapnewstv.co.kr#$#@media (max-width: 760px) { .header-top .date, .header-top .weather { display: none !important; } }
+www.yonhapnewstv.co.kr#$#@media (max-width: 760px) { .gnb { min-width: 0 !important; overflow-x: auto !important; scrollbar-width: none !important; } }
+www.yonhapnewstv.co.kr#$#@media (max-width: 760px) { .gnb li, .menu-btns { flex: none !important; } }
+www.yonhapnewstv.co.kr#$#@media (max-width: 760px) { .menu-btns { padding-left: 16px !important; } }
+! Keep 20px beside the title and text once the window is narrower than they are.
+www.yonhapnewstv.co.kr#$#@media (max-width: 800px) { .article-inheader, .article-body { width: auto !important; margin-left: 20px !important; margin-right: 20px !important; } }
+
+! The player has a fixed 740px size; scale it with the window.
+www.yonhapnewstv.co.kr#$#@media (max-width: 800px) { .videoWrap .mejs__container, .videoWrap video, .videoWrap .mejs__layers, .videoWrap .mejs__layer { width: 100% !important; height: auto !important; aspect-ratio: 16 / 9 !important; } }
+www.yonhapnewstv.co.kr#$#@media (max-width: 800px) { .videoWrap .mejs__poster { background-size: cover !important; } }

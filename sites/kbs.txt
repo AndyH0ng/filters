@@ -39,3 +39,12 @@ news.kbs.co.kr#$#.contents-main { margin-left: auto !important; margin-right: au
 news.kbs.co.kr#$#body, #header { min-width: 0 !important; }
 news.kbs.co.kr#$##wrap { overflow-x: clip !important; }
 news.kbs.co.kr#$#.header-top-menu, .header-title-menu, .header-nav, .contents-layout, .contents-main, #msg { max-width: 100% !important; box-sizing: border-box !important; }
+! Narrow windows: a one-line menu that swipes, no date, weather or side buttons.
+news.kbs.co.kr#$#@media (max-width: 760px) { .weather-login-menu .today, .weather-login-menu .weather { display: none !important; } }
+news.kbs.co.kr#$#@media (max-width: 760px) { .disaster-portal-link, .report-live-menu { display: none !important; } }
+news.kbs.co.kr#$#@media (max-width: 760px) { .nav-menu { width: 100% !important; min-width: 0 !important; } }
+news.kbs.co.kr#$#@media (max-width: 760px) { .nav-links { min-width: 0 !important; overflow-x: auto !important; scrollbar-width: none !important; } }
+news.kbs.co.kr#$#@media (max-width: 760px) { .nav-links > li { flex: none !important; white-space: nowrap !important; } }
+news.kbs.co.kr#$#@media (max-width: 760px) { .hamburger-search-btns { flex: none !important; } }
+! The player has a fixed 912px size; scale it with the window.
+news.kbs.co.kr#$#@media (max-width: 960px) { #playerElement { width: 100% !important; height: auto !important; aspect-ratio: 16 / 9 !important; } }

@@ -26,7 +26,12 @@ www.joongang.co.kr##.btn_fontsize
 ! The long selector outranks the site forcing it visible.
 www.joongang.co.kr##.sticky_menu .tooltip_1min_wrap > .tooltip_1min[role="tooltip"]
 
+! "For You" popup that slides in near the end of the article.
+www.joongang.co.kr##.layer_popup.layer_for_you
+
 ! -- Promotions --
+! "앱에서만 제공되는 편의 기능", below the comments.
+www.joongang.co.kr##.goto-app-notice
 ! "Add to Google", reporter subscribe, and the paid Plus button and popup.
 www.joongang.co.kr##.googlebtn
 www.joongang.co.kr##.btn_subscribe
