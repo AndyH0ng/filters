@@ -1,0 +1,44 @@
+! == Yonhap News TV ==
+! Only the article stays; so does the header.
+! Phones are sent to m.yonhapnewstv.co.kr, where the footer has no id.
+www.yonhapnewstv.co.kr,m.yonhapnewstv.co.kr##.ico-share
+www.yonhapnewstv.co.kr,m.yonhapnewstv.co.kr##.article-reaction
+www.yonhapnewstv.co.kr##.article-aside
+www.yonhapnewstv.co.kr###footer
+m.yonhapnewstv.co.kr##.view-hotnews
+m.yonhapnewstv.co.kr##footer
+
+! -- Ad boxes, sponsored recommendations and back-to-top --
+! Hide the containers, which stay as blank boxes when the ad itself is blocked.
+www.yonhapnewstv.co.kr,m.yonhapnewstv.co.kr##.view-ad-center
+www.yonhapnewstv.co.kr,m.yonhapnewstv.co.kr##.article-body-ad
+www.yonhapnewstv.co.kr,m.yonhapnewstv.co.kr##[id^="dablewidget_"]
+www.yonhapnewstv.co.kr##.article-view-ad
+www.yonhapnewstv.co.kr##[class*="article-bott-ad"]
+m.yonhapnewstv.co.kr##.view-ad01
+m.yonhapnewstv.co.kr##.topBtn
+
+! Read-aloud and font size buttons.
+www.yonhapnewstv.co.kr,m.yonhapnewstv.co.kr##.article-set .ico-voice
+www.yonhapnewstv.co.kr,m.yonhapnewstv.co.kr##.article-set .ico-font
+
+! -- Promotions --
+! "Add jebo23 as a friend" links.
+www.yonhapnewstv.co.kr,m.yonhapnewstv.co.kr##.jebo-sns
+
+! -- Desktop: layout (CSS injection; needs AdGuard Extra) --
+! Center the article after hiding the right column, and match the title to its 740px text.
+www.yonhapnewstv.co.kr#$#.article-left { width: 740px !important; padding: 0 !important; border: 0 !important; margin-left: auto !important; margin-right: auto !important; float: none !important; }
+! Line the video and paragraphs up with the title.
+www.yonhapnewstv.co.kr#$#.article-body-area > * { max-width: none !important; margin-left: 0 !important; margin-right: 0 !important; }
+www.yonhapnewstv.co.kr#$#.article-inheader { max-width: 740px !important; margin-left: auto !important; margin-right: auto !important; }
+! The site is fixed at 1220px, so smaller windows scroll sideways. Let it shrink.
+www.yonhapnewstv.co.kr#$#body, #wrap { min-width: 0 !important; }
+www.yonhapnewstv.co.kr#$##wrap { overflow-x: clip !important; }
+www.yonhapnewstv.co.kr#$#.header-inner, .header-left, .article-body, .article-left, .article-body-area { max-width: 100% !important; box-sizing: border-box !important; }
+! Keep the menu on one line in those windows.
+www.yonhapnewstv.co.kr#$#@media (max-width: 1219px) { .header-inner { padding-left: 20px !important; padding-right: 20px !important; } }
+www.yonhapnewstv.co.kr#$#@media (max-width: 1219px) { .gnb { gap: 16px !important; } }
+www.yonhapnewstv.co.kr#$#@media (max-width: 1219px) { .gnb li, .header-right li { white-space: nowrap !important; } }
+www.yonhapnewstv.co.kr#$#@media (max-width: 940px) { .gnb li { font-size: 16px !important; } }
+www.yonhapnewstv.co.kr#$#@media (max-width: 940px) { .gnb { gap: 12px !important; } }

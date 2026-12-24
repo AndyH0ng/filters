@@ -1,0 +1,41 @@
+! == KBS News ==
+! Only the article, reporter and comments stay; so does the header.
+! Desktop and mobile share the host but not the markup.
+news.kbs.co.kr###footer
+
+! -- Floating buttons: share, print (named "copy") and like --
+news.kbs.co.kr##.aside-share
+news.kbs.co.kr##.aside-copy
+news.kbs.co.kr##.aside-like
+news.kbs.co.kr##.aside-btn.share-btn
+
+! -- Reactions and other stories --
+news.kbs.co.kr##.view-article-like
+news.kbs.co.kr##.view-like
+news.kbs.co.kr##.view-issue
+news.kbs.co.kr##.view-hot-click
+news.kbs.co.kr##.today-hotclick
+news.kbs.co.kr##.most-viewed-news
+news.kbs.co.kr##.contents-side
+
+! -- Back-to-top --
+news.kbs.co.kr##.top-btn
+
+! Font size button.
+news.kbs.co.kr##.aside-txt
+news.kbs.co.kr##.aside-btn.txt-btn
+
+! KBS, YouTube, Facebook, X and Instagram icons at the top of the page.
+news.kbs.co.kr##.sns-links
+
+! -- Promotions --
+! Tip-off and channel-subscribe notice below the article text.
+news.kbs.co.kr##.artical-btm
+
+! -- Desktop: layout (CSS injection; needs AdGuard Extra) --
+! Center the 960px article after hiding the right column.
+news.kbs.co.kr#$#.contents-main { margin-left: auto !important; margin-right: auto !important; }
+! The site is fixed at 1280px, so smaller windows scroll sideways. Let it shrink.
+news.kbs.co.kr#$#body, #header { min-width: 0 !important; }
+news.kbs.co.kr#$##wrap { overflow-x: clip !important; }
+news.kbs.co.kr#$#.header-top-menu, .header-title-menu, .header-nav, .contents-layout, .contents-main, #msg { max-width: 100% !important; box-sizing: border-box !important; }

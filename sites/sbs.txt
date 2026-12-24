@@ -1,0 +1,49 @@
+! == SBS News ==
+! Only the article, reporter card and comments stay; so do the header.
+! Phones are sent to mnews.sbs.co.kr, which uses different markup.
+
+! -- Desktop (news.sbs.co.kr) --
+! Floating bar left of the article: comments, share, font size, print and like.
+news.sbs.co.kr##.w_side_wing_util
+news.sbs.co.kr##.w_article_side
+news.sbs.co.kr##.article_relation_area
+news.sbs.co.kr##.w_footer
+
+! -- Mobile (mnews.sbs.co.kr) --
+mnews.sbs.co.kr##.w_end_head .b_share
+mnews.sbs.co.kr##.w_end_head .b_font
+! Comment count, like and share row; the comments themselves follow below.
+mnews.sbs.co.kr##.ec_infoshare_w
+mnews.sbs.co.kr##.more_article
+mnews.sbs.co.kr###div_plus_list
+mnews.sbs.co.kr###shortsToday
+mnews.sbs.co.kr###soup_box
+mnews.sbs.co.kr###div_bottom_list
+mnews.sbs.co.kr##.w_footer2
+
+! -- Ad boxes, sponsored recommendations and back-to-top --
+! Hide the containers, which stay as blank boxes when the ad itself is blocked.
+news.sbs.co.kr##.w_article_ad
+news.sbs.co.kr##.page_promotion_banner
+news.sbs.co.kr,mnews.sbs.co.kr##[id^="dablewidget_"]
+news.sbs.co.kr##.w_btn_top
+mnews.sbs.co.kr##.article-mid-ad
+mnews.sbs.co.kr##.w_bnr_ad
+mnews.sbs.co.kr##.efoot_bnr_ad
+mnews.sbs.co.kr###sbsi_bottom_sticky_ad
+mnews.sbs.co.kr##.fly_btn_top
+
+! "제보", "LIVE" and "숏뉴스" buttons in the header.
+news.sbs.co.kr##.w_head_v2 .w_btns
+
+! -- Promotions --
+! "2026 올해의 뉴스" banner below the article text.
+news.sbs.co.kr,mnews.sbs.co.kr##a[href^="https://years2026.sbsnews.co.kr"]
+
+! -- Desktop: layout (CSS injection; needs AdGuard Extra) --
+! Center the 850px article after hiding the right column.
+news.sbs.co.kr#$#.w_article { width: 850px !important; margin-left: auto !important; margin-right: auto !important; }
+news.sbs.co.kr#$#.w_article_left { padding-right: 0 !important; }
+! The site is fixed at 1300px, so smaller windows scroll sideways. Let it shrink.
+news.sbs.co.kr#$##wrap { min-width: 0 !important; overflow-x: clip !important; }
+news.sbs.co.kr#$#.w_inner, .w_article, .w_top_cs { max-width: 100% !important; box-sizing: border-box !important; }

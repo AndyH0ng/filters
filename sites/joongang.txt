@@ -1,0 +1,34 @@
+! == JoongAng Ilbo ==
+! Only the article and its comments stay; so do the header, bookmark and
+! summary buttons.
+www.joongang.co.kr##.btn_share
+www.joongang.co.kr##.btn_print
+www.joongang.co.kr###footer
+
+! Like/dislike, then most read, also read and Innovation Lab below the article.
+www.joongang.co.kr##.empathy_wrap
+www.joongang.co.kr##.article ~ .row
+! Paid-series picks that load late, and the floating right column. "1min" Q&A stays.
+www.joongang.co.kr##.plus_insight
+www.joongang.co.kr###article-right-floating-area
+
+! -- Ad boxes, sponsored recommendations and back-to-top --
+! Hide the containers, which stay as blank boxes when the ad itself is blocked.
+www.joongang.co.kr##.ad_wrap
+www.joongang.co.kr###ifrm-pc-reople-text-ad
+www.joongang.co.kr##[id^="taboola-"]
+www.joongang.co.kr##.btn_top
+
+! Font size button.
+www.joongang.co.kr##.btn_fontsize
+
+! "지금 이 기사, 핵심만 쉽고 빠르게" bubble; the 1min summary button stays.
+! The long selector outranks the site forcing it visible.
+www.joongang.co.kr##.sticky_menu .tooltip_1min_wrap > .tooltip_1min[role="tooltip"]
+
+! -- Promotions --
+! "Add to Google", reporter subscribe, and the paid Plus button and popup.
+www.joongang.co.kr##.googlebtn
+www.joongang.co.kr##.btn_subscribe
+www.joongang.co.kr##.btn_shortcut_plus
+www.joongang.co.kr###plusRecommedPopup

@@ -8,6 +8,56 @@
 ! Hiding rules (##) work in AdGuard's normal blocker. CSS injection rules (#$#) need
 ! the AdGuard Extra extension turned on in Safari.
 
+! == Dong-A Ilbo ==
+! Only the article and its comments stay; so do the header and bookmark button.
+www.donga.com##.share_area
+www.donga.com##.btn_print
+! On narrow windows the site forces the button visible; the id outranks that.
+www.donga.com###contents .btn_print
+www.donga.com###footer
+
+! Side columns, subscription pitch and stories below the article.
+www.donga.com##.reporter_group
+www.donga.com##.view_aside
+www.donga.com##.right_wing_wrap
+www.donga.com##.news_subscription
+www.donga.com##.is_relation_parent
+www.donga.com##.is_trend_parent
+www.donga.com##.view_foot
+www.donga.com##.expression_wrap
+www.donga.com###d_special
+! "지금 뜨는 뉴스", below the comments.
+www.donga.com##.sub_inner .sub_news_sec
+
+! -- Ad boxes, sponsored recommendations and back-to-top --
+! Hide the containers, which stay as blank boxes when the ad itself is blocked.
+www.donga.com##[id^="view_ad"]
+www.donga.com##[class*="view_ad"]
+www.donga.com##[class*="view_m_ad"]
+www.donga.com##[id^="dablewidget_"]
+
+! Read-aloud and font size buttons.
+! The site forces read-aloud visible; the id outranks that.
+www.donga.com###contents .btn_listen
+www.donga.com##.btn_txt
+
+! -- Promotions --
+! "Prefer on Google" and reporter subscribe.
+www.donga.com##.googleli
+www.donga.com##.btn_subscribe
+
+! -- Layout (CSS injection; needs AdGuard Extra) --
+! Without its side columns the article would stretch from 684px to 1280px.
+www.donga.com#$#.view_head > .inner, .view_body > .inner { display: block !important; }
+www.donga.com#$#.main_view { max-width: 684px !important; margin-left: auto !important; margin-right: auto !important; }
+www.donga.com#$#.view_head .head_group { max-width: 684px !important; margin-left: auto !important; margin-right: auto !important; }
+! Close the blank space under the comments and around the byline.
+www.donga.com##.news_dongaars
+www.donga.com#$#.view_body { padding-bottom: 0 !important; }
+www.donga.com#$#.main_view > .poll_form_sec { margin-top: 0 !important; }
+www.donga.com#$#.main_view > .byline { margin-top: 20px !important; margin-bottom: 0 !important; }
+www.donga.com#$#.main_view > .caution_text { margin-top: 12px !important; margin-bottom: 24px !important; }
+
 ! == Google ==
 ! Verified: 2026-10-25, signed in.
 ! Home page and search box: 2026-12-08, signed out.
@@ -36,6 +86,83 @@ google.*##[jscontroller="unV4T"]
 google.*##[jscontroller="lpsUAf"]
 ! Remove their divider next to the clear button.
 google.*##[jsname="s1VaRe"]
+
+! == JoongAng Ilbo ==
+! Only the article and its comments stay; so do the header, bookmark and
+! summary buttons.
+www.joongang.co.kr##.btn_share
+www.joongang.co.kr##.btn_print
+www.joongang.co.kr###footer
+
+! Like/dislike, then most read, also read and Innovation Lab below the article.
+www.joongang.co.kr##.empathy_wrap
+www.joongang.co.kr##.article ~ .row
+! Paid-series picks that load late, and the floating right column. "1min" Q&A stays.
+www.joongang.co.kr##.plus_insight
+www.joongang.co.kr###article-right-floating-area
+
+! -- Ad boxes, sponsored recommendations and back-to-top --
+! Hide the containers, which stay as blank boxes when the ad itself is blocked.
+www.joongang.co.kr##.ad_wrap
+www.joongang.co.kr###ifrm-pc-reople-text-ad
+www.joongang.co.kr##[id^="taboola-"]
+www.joongang.co.kr##.btn_top
+
+! Font size button.
+www.joongang.co.kr##.btn_fontsize
+
+! "지금 이 기사, 핵심만 쉽고 빠르게" bubble; the 1min summary button stays.
+! The long selector outranks the site forcing it visible.
+www.joongang.co.kr##.sticky_menu .tooltip_1min_wrap > .tooltip_1min[role="tooltip"]
+
+! -- Promotions --
+! "Add to Google", reporter subscribe, and the paid Plus button and popup.
+www.joongang.co.kr##.googlebtn
+www.joongang.co.kr##.btn_subscribe
+www.joongang.co.kr##.btn_shortcut_plus
+www.joongang.co.kr###plusRecommedPopup
+
+! == KBS News ==
+! Only the article, reporter and comments stay; so does the header.
+! Desktop and mobile share the host but not the markup.
+news.kbs.co.kr###footer
+
+! -- Floating buttons: share, print (named "copy") and like --
+news.kbs.co.kr##.aside-share
+news.kbs.co.kr##.aside-copy
+news.kbs.co.kr##.aside-like
+news.kbs.co.kr##.aside-btn.share-btn
+
+! -- Reactions and other stories --
+news.kbs.co.kr##.view-article-like
+news.kbs.co.kr##.view-like
+news.kbs.co.kr##.view-issue
+news.kbs.co.kr##.view-hot-click
+news.kbs.co.kr##.today-hotclick
+news.kbs.co.kr##.most-viewed-news
+news.kbs.co.kr##.contents-side
+
+! -- Back-to-top --
+news.kbs.co.kr##.top-btn
+
+! Font size button.
+news.kbs.co.kr##.aside-txt
+news.kbs.co.kr##.aside-btn.txt-btn
+
+! KBS, YouTube, Facebook, X and Instagram icons at the top of the page.
+news.kbs.co.kr##.sns-links
+
+! -- Promotions --
+! Tip-off and channel-subscribe notice below the article text.
+news.kbs.co.kr##.artical-btm
+
+! -- Desktop: layout (CSS injection; needs AdGuard Extra) --
+! Center the 960px article after hiding the right column.
+news.kbs.co.kr#$#.contents-main { margin-left: auto !important; margin-right: auto !important; }
+! The site is fixed at 1280px, so smaller windows scroll sideways. Let it shrink.
+news.kbs.co.kr#$#body, #header { min-width: 0 !important; }
+news.kbs.co.kr#$##wrap { overflow-x: clip !important; }
+news.kbs.co.kr#$#.header-top-menu, .header-title-menu, .header-nav, .contents-layout, .contents-main, #msg { max-width: 100% !important; box-sizing: border-box !important; }
 
 ! == Naver ==
 ! Verified: 2026-10-25.
@@ -122,6 +249,13 @@ n.news.naver.com##.outside_area
 n.news.naver.com##aside.main_aside
 n.news.naver.com##.u_ft
 
+! Read-aloud, font size, print and back-to-top buttons. Reactions, comments, share
+! and the AI summary stay.
+n.news.naver.com##.media_end_head_tts
+n.news.naver.com##.media_end_head_fontsize
+n.news.naver.com##.media_end_head_print
+n.news.naver.com###goTop
+
 ! The subscribe banner below the byline. The reporter card, the outlet's picks
 ! and Naver promotions stay. Safari, 2026-12-19: on 8 of 8 sampled articles.
 n.news.naver.com###channelBanner
@@ -186,6 +320,101 @@ www.naver.com#$##special-logo .event_bg_wrap { clip-path: inset(0 0 0 150px) !im
 ! Chrome, 2026-12-19: 393px stays 393px wide; 1280px centers 750px at x=265.
 n.news.naver.com#$#@media (min-width: 1025px) { .ct_scroll_wrapper { width: 750px !important; } }
 n.news.naver.com#$#@media (min-width: 1025px) { .ct_scroll_wrapper::before { display: none !important; } }
+
+! == SBS News ==
+! Only the article, reporter card and comments stay; so do the header.
+! Phones are sent to mnews.sbs.co.kr, which uses different markup.
+
+! -- Desktop (news.sbs.co.kr) --
+! Floating bar left of the article: comments, share, font size, print and like.
+news.sbs.co.kr##.w_side_wing_util
+news.sbs.co.kr##.w_article_side
+news.sbs.co.kr##.article_relation_area
+news.sbs.co.kr##.w_footer
+
+! -- Mobile (mnews.sbs.co.kr) --
+mnews.sbs.co.kr##.w_end_head .b_share
+mnews.sbs.co.kr##.w_end_head .b_font
+! Comment count, like and share row; the comments themselves follow below.
+mnews.sbs.co.kr##.ec_infoshare_w
+mnews.sbs.co.kr##.more_article
+mnews.sbs.co.kr###div_plus_list
+mnews.sbs.co.kr###shortsToday
+mnews.sbs.co.kr###soup_box
+mnews.sbs.co.kr###div_bottom_list
+mnews.sbs.co.kr##.w_footer2
+
+! -- Ad boxes, sponsored recommendations and back-to-top --
+! Hide the containers, which stay as blank boxes when the ad itself is blocked.
+news.sbs.co.kr##.w_article_ad
+news.sbs.co.kr##.page_promotion_banner
+news.sbs.co.kr,mnews.sbs.co.kr##[id^="dablewidget_"]
+news.sbs.co.kr##.w_btn_top
+mnews.sbs.co.kr##.article-mid-ad
+mnews.sbs.co.kr##.w_bnr_ad
+mnews.sbs.co.kr##.efoot_bnr_ad
+mnews.sbs.co.kr###sbsi_bottom_sticky_ad
+mnews.sbs.co.kr##.fly_btn_top
+
+! "제보", "LIVE" and "숏뉴스" buttons in the header.
+news.sbs.co.kr##.w_head_v2 .w_btns
+
+! -- Promotions --
+! "2026 올해의 뉴스" banner below the article text.
+news.sbs.co.kr,mnews.sbs.co.kr##a[href^="https://years2026.sbsnews.co.kr"]
+
+! -- Desktop: layout (CSS injection; needs AdGuard Extra) --
+! Center the 850px article after hiding the right column.
+news.sbs.co.kr#$#.w_article { width: 850px !important; margin-left: auto !important; margin-right: auto !important; }
+news.sbs.co.kr#$#.w_article_left { padding-right: 0 !important; }
+! The site is fixed at 1300px, so smaller windows scroll sideways. Let it shrink.
+news.sbs.co.kr#$##wrap { min-width: 0 !important; overflow-x: clip !important; }
+news.sbs.co.kr#$#.w_inner, .w_article, .w_top_cs { max-width: 100% !important; box-sizing: border-box !important; }
+
+! == Yonhap News TV ==
+! Only the article stays; so does the header.
+! Phones are sent to m.yonhapnewstv.co.kr, where the footer has no id.
+www.yonhapnewstv.co.kr,m.yonhapnewstv.co.kr##.ico-share
+www.yonhapnewstv.co.kr,m.yonhapnewstv.co.kr##.article-reaction
+www.yonhapnewstv.co.kr##.article-aside
+www.yonhapnewstv.co.kr###footer
+m.yonhapnewstv.co.kr##.view-hotnews
+m.yonhapnewstv.co.kr##footer
+
+! -- Ad boxes, sponsored recommendations and back-to-top --
+! Hide the containers, which stay as blank boxes when the ad itself is blocked.
+www.yonhapnewstv.co.kr,m.yonhapnewstv.co.kr##.view-ad-center
+www.yonhapnewstv.co.kr,m.yonhapnewstv.co.kr##.article-body-ad
+www.yonhapnewstv.co.kr,m.yonhapnewstv.co.kr##[id^="dablewidget_"]
+www.yonhapnewstv.co.kr##.article-view-ad
+www.yonhapnewstv.co.kr##[class*="article-bott-ad"]
+m.yonhapnewstv.co.kr##.view-ad01
+m.yonhapnewstv.co.kr##.topBtn
+
+! Read-aloud and font size buttons.
+www.yonhapnewstv.co.kr,m.yonhapnewstv.co.kr##.article-set .ico-voice
+www.yonhapnewstv.co.kr,m.yonhapnewstv.co.kr##.article-set .ico-font
+
+! -- Promotions --
+! "Add jebo23 as a friend" links.
+www.yonhapnewstv.co.kr,m.yonhapnewstv.co.kr##.jebo-sns
+
+! -- Desktop: layout (CSS injection; needs AdGuard Extra) --
+! Center the article after hiding the right column, and match the title to its 740px text.
+www.yonhapnewstv.co.kr#$#.article-left { width: 740px !important; padding: 0 !important; border: 0 !important; margin-left: auto !important; margin-right: auto !important; float: none !important; }
+! Line the video and paragraphs up with the title.
+www.yonhapnewstv.co.kr#$#.article-body-area > * { max-width: none !important; margin-left: 0 !important; margin-right: 0 !important; }
+www.yonhapnewstv.co.kr#$#.article-inheader { max-width: 740px !important; margin-left: auto !important; margin-right: auto !important; }
+! The site is fixed at 1220px, so smaller windows scroll sideways. Let it shrink.
+www.yonhapnewstv.co.kr#$#body, #wrap { min-width: 0 !important; }
+www.yonhapnewstv.co.kr#$##wrap { overflow-x: clip !important; }
+www.yonhapnewstv.co.kr#$#.header-inner, .header-left, .article-body, .article-left, .article-body-area { max-width: 100% !important; box-sizing: border-box !important; }
+! Keep the menu on one line in those windows.
+www.yonhapnewstv.co.kr#$#@media (max-width: 1219px) { .header-inner { padding-left: 20px !important; padding-right: 20px !important; } }
+www.yonhapnewstv.co.kr#$#@media (max-width: 1219px) { .gnb { gap: 16px !important; } }
+www.yonhapnewstv.co.kr#$#@media (max-width: 1219px) { .gnb li, .header-right li { white-space: nowrap !important; } }
+www.yonhapnewstv.co.kr#$#@media (max-width: 940px) { .gnb li { font-size: 16px !important; } }
+www.yonhapnewstv.co.kr#$#@media (max-width: 940px) { .gnb { gap: 12px !important; } }
 
 ! == YouTube ==
 ! Verified: 2026-10-25, signed in.

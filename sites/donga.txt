@@ -1,0 +1,49 @@
+! == Dong-A Ilbo ==
+! Only the article and its comments stay; so do the header and bookmark button.
+www.donga.com##.share_area
+www.donga.com##.btn_print
+! On narrow windows the site forces the button visible; the id outranks that.
+www.donga.com###contents .btn_print
+www.donga.com###footer
+
+! Side columns, subscription pitch and stories below the article.
+www.donga.com##.reporter_group
+www.donga.com##.view_aside
+www.donga.com##.right_wing_wrap
+www.donga.com##.news_subscription
+www.donga.com##.is_relation_parent
+www.donga.com##.is_trend_parent
+www.donga.com##.view_foot
+www.donga.com##.expression_wrap
+www.donga.com###d_special
+! "지금 뜨는 뉴스", below the comments.
+www.donga.com##.sub_inner .sub_news_sec
+
+! -- Ad boxes, sponsored recommendations and back-to-top --
+! Hide the containers, which stay as blank boxes when the ad itself is blocked.
+www.donga.com##[id^="view_ad"]
+www.donga.com##[class*="view_ad"]
+www.donga.com##[class*="view_m_ad"]
+www.donga.com##[id^="dablewidget_"]
+
+! Read-aloud and font size buttons.
+! The site forces read-aloud visible; the id outranks that.
+www.donga.com###contents .btn_listen
+www.donga.com##.btn_txt
+
+! -- Promotions --
+! "Prefer on Google" and reporter subscribe.
+www.donga.com##.googleli
+www.donga.com##.btn_subscribe
+
+! -- Layout (CSS injection; needs AdGuard Extra) --
+! Without its side columns the article would stretch from 684px to 1280px.
+www.donga.com#$#.view_head > .inner, .view_body > .inner { display: block !important; }
+www.donga.com#$#.main_view { max-width: 684px !important; margin-left: auto !important; margin-right: auto !important; }
+www.donga.com#$#.view_head .head_group { max-width: 684px !important; margin-left: auto !important; margin-right: auto !important; }
+! Close the blank space under the comments and around the byline.
+www.donga.com##.news_dongaars
+www.donga.com#$#.view_body { padding-bottom: 0 !important; }
+www.donga.com#$#.main_view > .poll_form_sec { margin-top: 0 !important; }
+www.donga.com#$#.main_view > .byline { margin-top: 20px !important; margin-bottom: 0 !important; }
+www.donga.com#$#.main_view > .caution_text { margin-top: 12px !important; margin-bottom: 24px !important; }

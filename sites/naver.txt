@@ -83,6 +83,13 @@ n.news.naver.com##.outside_area
 n.news.naver.com##aside.main_aside
 n.news.naver.com##.u_ft
 
+! Read-aloud, font size, print and back-to-top buttons. Reactions, comments, share
+! and the AI summary stay.
+n.news.naver.com##.media_end_head_tts
+n.news.naver.com##.media_end_head_fontsize
+n.news.naver.com##.media_end_head_print
+n.news.naver.com###goTop
+
 ! The subscribe banner below the byline. The reporter card, the outlet's picks
 ! and Naver promotions stay. Safari, 2026-12-19: on 8 of 8 sampled articles.
 n.news.naver.com###channelBanner
